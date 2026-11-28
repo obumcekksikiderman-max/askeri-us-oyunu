@@ -1,1 +1,342 @@
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#202720;color:#fff;font-family:Arial,system-ui,sans-serif;touch-action:none}canvas{display:block}.panel{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:min(91vw,410px);padding:25px 22px;border:1px solid #9ba58c66;border-radius:15px;background:linear-gradient(145deg,#18231eee,#101611f5);box-shadow:0 20px 70px #000b;text-align:center}.eyebrow{font-size:10px;letter-spacing:3px;color:#d2b77b;font-weight:800}.panel h1{font-size:27px;line-height:1.1;margin:12px 0}.panel p{color:#d1d6c9;font-size:14px}.panel>button{width:100%;margin:16px 0 10px}.join{display:flex;gap:8px}.join input{min-width:0;flex:1;background:#0b100d;border:1px solid #75806d;border-radius:8px;color:white;padding:13px;font-size:17px;text-align:center;letter-spacing:3px;text-transform:uppercase}.panel button,.actions button{border:1px solid #e0c58c;background:linear-gradient(#d6b77a,#a8864c);color:#171912;border-radius:8px;padding:13px 17px;font-weight:900;letter-spacing:1px}.panel small{display:block;color:#9ca696;font-size:11px;line-height:1.4;margin-top:14px}#status{font-size:12px}#room{font-size:23px;letter-spacing:6px;font-weight:900;color:#e8d09d;margin-top:8px}#hud{position:absolute;z-index:4;inset:0;pointer-events:none}.top{display:flex;justify-content:space-between;padding:10px;gap:7px}.hudbox{padding:8px 10px;border:1px solid #ffffff45;border-radius:7px;background:#101710c9;font-weight:900;font-size:12px;text-shadow:0 1px 2px #000}#centerMessage{position:absolute;top:17%;width:100%;text-align:center;font-weight:900;text-shadow:0 2px 5px #000;font-size:14px}#crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:25px;color:#fff;text-shadow:0 1px 4px #000}#pickupPrompt{position:absolute;bottom:180px;left:50%;transform:translateX(-50%);background:#111c;padding:7px 12px;border-radius:6px;font-size:12px}#controls{position:absolute;z-index:5;inset:0;pointer-events:none}#stick{position:absolute;bottom:20px;left:18px;width:125px;height:125px;border:2px solid #ffffff75;border-radius:50%;background:#17201988;pointer-events:auto;touch-action:none}#knob{position:absolute;left:38px;top:38px;width:45px;height:45px;border-radius:50%;background:#d6c49a99;border:1px solid #fff9}#stick span{position:absolute;bottom:7px;width:100%;text-align:center;font-size:8px;letter-spacing:2px;color:#eee9}#lookPad{position:absolute;right:0;top:15%;height:60%;width:48%;pointer-events:auto;touch-action:none}.actions{position:absolute;right:15px;bottom:23px;display:flex;align-items:end;gap:10px;pointer-events:auto}.actions button{border-radius:50%;width:78px;height:78px;padding:0;background:linear-gradient(#a84d3c,#6d241c);border:2px solid #e2b5a1;color:white;font-size:12px}.actions .small{width:64px;height:64px;background:linear-gradient(#d6b77a,#a8864c);color:#171912;border-color:#e0c58c;font-size:9px}.hidden{display:none}@media(min-width:800px){#stick{left:32px;bottom:30px}.actions{right:32px;bottom:30px}}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #202720;
+  color: white;
+  font-family: Arial, system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+button, input {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+.panel {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(91vw, 430px);
+  padding: 25px 22px;
+  border: 1px solid #9ba58c66;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #18231eee, #101611f5);
+  box-shadow: 0 20px 70px #000b;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #d2b77b;
+  font-weight: 800;
+}
+
+.panel h1 {
+  font-size: 27px;
+  line-height: 1.1;
+  margin: 12px 0;
+}
+
+.panel p {
+  color: #d1d6c9;
+  font-size: 14px;
+}
+
+.panel > button {
+  width: 100%;
+  margin: 16px 0 10px;
+}
+
+.join {
+  display: flex;
+  gap: 8px;
+}
+
+.join input {
+  min-width: 0;
+  flex: 1;
+  background: #0b100d;
+  border: 1px solid #75806d;
+  border-radius: 8px;
+  color: white;
+  padding: 13px;
+  font-size: 17px;
+  text-align: center;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.panel button,
+.actions button {
+  border: 1px solid #e0c58c;
+  background: linear-gradient(#d6b77a, #a8864c);
+  color: #171912;
+  border-radius: 8px;
+  padding: 13px 17px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.panel small {
+  display: block;
+  color: #9ca696;
+  font-size: 11px;
+  line-height: 1.4;
+  margin-top: 14px;
+}
+
+#status {
+  font-size: 12px;
+}
+
+#room {
+  font-size: 23px;
+  letter-spacing: 6px;
+  font-weight: 900;
+  color: #e8d09d;
+  margin-top: 8px;
+}
+
+/* OYUN BİLGİLERİ */
+
+#hud {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  gap: 7px;
+}
+
+.hudbox {
+  padding: 8px 12px;
+  border: 1px solid #ffffff45;
+  border-radius: 7px;
+  background: #101710c9;
+  font-weight: 900;
+  font-size: 12px;
+  text-shadow: 0 1px 2px #000;
+}
+
+#centerMessage {
+  position: absolute;
+  top: 17%;
+  width: 100%;
+  text-align: center;
+  font-weight: 900;
+  text-shadow: 0 2px 5px #000;
+  font-size: 14px;
+}
+
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 25px;
+  color: white;
+  text-shadow: 0 1px 4px black;
+}
+
+#pickupPrompt {
+  position: absolute;
+  bottom: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111c;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* TELEFON KONTROLLERİ */
+
+#controls {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+}
+
+#stick {
+  position: absolute;
+  bottom: 20px;
+  left: 22px;
+  width: 125px;
+  height: 125px;
+  border: 2px solid #ffffff75;
+  border-radius: 50%;
+  background: #17201988;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#knob {
+  position: absolute;
+  left: 38px;
+  top: 38px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #d6c49a99;
+  border: 1px solid #fff9;
+}
+
+#stick span {
+  position: absolute;
+  bottom: 7px;
+  width: 100%;
+  text-align: center;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #eee9;
+}
+
+#lookPad {
+  position: absolute;
+  right: 0;
+  top: 15%;
+  height: 65%;
+  width: 48%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.actions {
+  position: absolute;
+  right: 18px;
+  bottom: 22px;
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.actions button {
+  border-radius: 50%;
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  background: linear-gradient(#a84d3c, #6d241c);
+  border: 2px solid #e2b5a1;
+  color: white;
+  font-size: 12px;
+}
+
+.actions .small {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(#d6b77a, #a8864c);
+  color: #171912;
+  border-color: #e0c58c;
+  font-size: 9px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* YATAY EKRAN DÜZENİ */
+
+@media (orientation: landscape) {
+  .panel {
+    width: min(75vw, 430px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 17px 22px;
+  }
+
+  .panel h1 {
+    font-size: 25px;
+  }
+
+  #stick {
+    left: 28px;
+    bottom: 18px;
+  }
+
+  .actions {
+    right: 25px;
+    bottom: 18px;
+  }
+
+  #pickupPrompt {
+    bottom: 115px;
+  }
+}
+
+/* KÜÇÜK TELEFONLAR */
+
+@media (max-width: 700px) and (orientation: landscape) {
+  .top {
+    padding: 6px;
+  }
+
+  .hudbox {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  #stick {
+    width: 112px;
+    height: 112px;
+  }
+
+  #knob {
+    left: 33px;
+    top: 33px;
+  }
+
+  .actions button {
+    width: 68px;
+    height: 68px;
+  }
+
+  .actions .small {
+    width: 55px;
+    height: 55px;
+  }
+
+  .panel {
+    padding: 12px 18px;
+  }
+
+  .panel h1 {
+    font-size: 21px;
+    margin: 7px 0;
+  }
+
+  .panel p {
+    margin: 7px 0;
+  }
+
+  .panel small {
+    margin-top: 7px;
+  }
+}
