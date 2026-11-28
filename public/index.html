@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Askerî Üs: Son Hayatta Kalan</title>
+<link rel="stylesheet" href="style.css">
+<script src="/socket.io/socket.io.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="lobby" class="panel">
+  <div class="eyebrow">2 OYUNCULU ÇEVRİMİÇİ DÜELLO</div><h1>SON HAYATTA KALAN</h1>
+  <p>Askerî üs • Tek can • Haritadan silah topla</p>
+  <button id="create">ODA OLUŞTUR</button>
+  <div class="join"><input id="code" maxlength="6" placeholder="ODA KODU"><button id="join">KATIL</button></div>
+  <p id="status">Sunucuya bağlanıyor…</p><div id="room"></div>
+  <small>Arkadaşın kendi telefonundan aynı oyun adresini açıp oda kodunu girmeli.</small>
+</div>
+<div id="hud" hidden>
+  <div class="top"><div class="hudbox" id="health">♥ 100</div><div class="hudbox" id="weapon">TABANCA · 18</div><div class="hudbox" id="enemy">RAKİP BEKLENİYOR</div></div>
+  <div id="centerMessage">Rakibin bağlanması bekleniyor</div><div id="crosshair">+</div>
+  <div id="pickupPrompt"></div>
+</div>
+<div id="controls" hidden>
+  <div id="stick"><div id="knob"></div><span>HAREKET</span></div>
+  <div id="lookPad"></div>
+  <div class="actions"><button id="pickup" class="small">SİLAH AL</button><button id="fire">ATEŞ</button></div>
+</div>
+<script type="module" src="game.js"></script>
+</body></html>
